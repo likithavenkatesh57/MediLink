@@ -1,0 +1,43 @@
+# PROPOSED business-context file. VendriftAI does not read this today (OUTSTANDING).
+customer:
+  name: "MediLink Clinics"
+  sector: "Healthcare"
+  scale: "Regional: about 250,000 active patients"
+  business_model: "40 outpatient clinics on Oracle Health; patient portal with records, Medicare claims, wellness steps and 2FA. Test data only."
+services:
+  - name: "Portal medication list from the EHR"
+    paths: ["src/ehr/fetchPatientMedications.js"]
+    environment: production
+    business_criticality: critical
+    owner: "Clinical Integrations"
+    note: "Patient safety: medication lists may be stale"
+  - name: "Medicare claims history in the portal"
+    paths: ["src/medicare/importClaims.js"]
+    environment: production
+    business_criticality: high
+    owner: "Clinical Integrations"
+  - name: "Wellness program step counts"
+    paths: ["src/wellness/fetchDailySteps.js"]
+    environment: production
+    business_criticality: medium
+    owner: "Patient Engagement"
+  - name: "Patient portal login codes"
+    paths: ["src/portal/sendPortalCode.js"]
+    environment: production
+    business_criticality: high
+    owner: "Patient Engagement"
+  - name: "Staff account sync from Entra ID"
+    paths: ["tools/staff/syncStaffAccounts.js"]
+    environment: internal
+    business_criticality: high
+    owner: "IT Identity"
+  - name: "AI usage policy (no AI on patient data)"
+    paths: ["src/policy/aiUsagePolicy.js"]
+    environment: production
+    business_criticality: none
+    owner: "Security & Compliance"
+change_freezes: []
+integrations:
+  erp:
+    enabled: false   # opt-in only; off by default (OUTSTANDING feature)
+    system: "Oracle Health Millennium"

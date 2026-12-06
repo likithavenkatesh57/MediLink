@@ -1,0 +1,7 @@
+# Who owns what. Team handles are placeholders for this test.
+/src/ehr/fetchPatientMedications.js @medilink/clinical-integrations
+/src/medicare/importClaims.js @medilink/clinical-integrations
+/src/wellness/fetchDailySteps.js @medilink/patient-engagement
+/src/portal/sendPortalCode.js @medilink/patient-engagement
+/tools/staff/syncStaffAccounts.js @medilink/it-identity
+/src/policy/aiUsagePolicy.js @medilink/security-compliance
