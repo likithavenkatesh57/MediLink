@@ -1,0 +1,23 @@
+version: 1
+
+updates:
+  - vendor: oracle-health-fhir
+    directory: "/"
+    schedule:
+      interval: daily
+  - vendor: cms-blue-button
+    directory: "/"
+    schedule:
+      interval: daily
+  - vendor: google-fit
+    directory: "/"
+    schedule:
+      interval: daily
+  - vendor: twilio-authy
+    directory: "/"
+    schedule:
+      interval: daily
+  - vendor: azure-ad-graph
+    directory: "/"
+    schedule:
+      interval: daily
